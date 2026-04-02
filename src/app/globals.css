@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+:root {
+  /* === Base — Designship Navy === */
+  --midnight-void: #1B1D27;
+  --midnight-surface: #222431;
+  --midnight-elevated: #2A2C3A;
+
+  /* === Accent === */
+  --accent-primary: #873D93;
+  --accent-secondary: #D22386;
+  --accent-gradient: linear-gradient(135deg, #873D93 0%, #D22386 100%);
+
+  /* === Brand Extended === */
+  --brand-neonblue: #44479B;
+  --brand-cyan: #5F80C0;
+  --brand-red: #D51819;
+  --brand-yellow: #F3D235;
+
+  /* === Signal === */
+  --line-subtle: #2A2C3A;
+  --line-active: rgba(135, 61, 147, 0.5);
+
+  /* === Text === */
+  --text-primary: #F0F0F5;
+  --text-secondary: #8888A0;
+  --text-accent: #C4A0D4;
+
+  /* === Typography Scale === */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 3rem;
+  --text-hero: clamp(3rem, 8vw, 7rem);
+}
+
+@theme inline {
+  --color-midnight-void: var(--midnight-void);
+  --color-midnight-surface: var(--midnight-surface);
+  --color-midnight-elevated: var(--midnight-elevated);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-brand-neonblue: var(--brand-neonblue);
+  --color-brand-cyan: var(--brand-cyan);
+  --color-brand-red: var(--brand-red);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-line-subtle: var(--line-subtle);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-accent: var(--text-accent);
+  --font-heading: "Montserrat", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}
+
+/* === Global Styles === */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  --font-montserrat: "Montserrat", system-ui, sans-serif;
+  --font-noto-sans-jp: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-space-mono: "Space Mono", ui-monospace, "Courier New", monospace;
+  background: var(--midnight-void);
+  color: var(--text-primary);
+  font-family: var(--font-noto-sans-jp);
+  overflow-x: hidden;
+}
+
+/* === Grid Lines Background === */
+.grid-lines {
+  background-image:
+    linear-gradient(to right, var(--line-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line-subtle) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.04;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* === Grain Texture (SVG filter approach) === */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* === Selection === */
+::selection {
+  background: var(--accent-primary);
+  color: var(--text-primary);
+}
+
+/* === Focus Indicator === */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--midnight-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--midnight-elevated);
+  border-radius: 2px;
+}
+
+/* === CTA Gradient Button === */
+.cta-gradient {
+  background: var(--accent-gradient);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cta-gradient:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* === Section Spacing === */
+.section-padding {
+  padding: 6rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding: 8rem 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .section-padding {
+    padding: 10rem 4rem;
+  }
+}
