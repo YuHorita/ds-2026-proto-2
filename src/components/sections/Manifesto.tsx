@@ -1,81 +1,97 @@
 "use client";
 
 import { motion } from "framer-motion";
-import SectionLabel from "../ui/SectionLabel";
 
-const words = ["Connect", "the", "Dots,", "Create", "the", "Constellation"];
+const words = [
+  { text: "Connect", accent: false },
+  { text: "the", accent: false },
+  { text: "Dots,", accent: true },
+  { text: "Create", accent: false },
+  { text: "the", accent: false },
+  { text: "Constellation.", accent: true },
+];
 
 export default function Manifesto() {
   return (
     <section
       id="manifesto"
-      className="relative z-10 section-padding flex items-center justify-center min-h-[70vh]"
+      className="relative z-10 section-padding min-h-[80vh] flex items-center"
     >
-      <div className="max-w-4xl mx-auto text-center">
-        <SectionLabel number="02" label="Manifesto" />
-
-        <div className="mb-10">
-          <h2 className="font-[family-name:var(--font-montserrat)] font-extrabold text-3xl md:text-5xl lg:text-6xl leading-tight tracking-tight">
-            {words.map((word, i) => (
-              <motion.span
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{
-                  delay: i * 0.1,
-                  duration: 0.5,
-                  ease: "easeOut",
-                }}
-                className={`inline-block mr-[0.3em] ${
-                  word === "Dots," || word === "Constellation"
-                    ? "bg-clip-text text-transparent"
-                    : "text-[var(--text-primary)]"
-                }`}
-                style={
-                  word === "Dots," || word === "Constellation"
-                    ? { backgroundImage: "var(--accent-gradient)" }
-                    : undefined
-                }
-              >
-                {word}
-              </motion.span>
-            ))}
-          </h2>
-        </div>
-
+      <div className="max-w-7xl mx-auto w-full">
+        {/* Section label */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.6, duration: 0.6 }}
-          className="max-w-2xl mx-auto space-y-4"
+          transition={{ duration: 0.5 }}
+          className="flex items-center gap-3 mb-16 md:mb-24"
         >
-          <p className="text-[var(--text-secondary)] text-base md:text-lg leading-relaxed">
-            デザインの世界に散らばる無数の点。
-            <br />
-            それぞれが独自の光を放つデザイナーたち。
-          </p>
-          <p className="text-[var(--text-secondary)] text-base md:text-lg leading-relaxed">
-            その点と点が出会い、結びつくとき、
-            <br />
-            まだ誰も見たことのない星座が生まれる。
-          </p>
-          <p className="text-[var(--text-primary)] text-lg md:text-xl font-bold leading-relaxed mt-8">
-            Designship 2026 ——
-            <br />
-            あなたの点を、ここに。
-          </p>
+          <span className="mono-label">[02]</span>
+          <div className="h-px w-8 bg-[var(--line-active)]" />
+          <span className="font-[family-name:var(--font-montserrat)] text-[var(--text-secondary)] text-xs tracking-[0.2em] uppercase">
+            Manifesto
+          </span>
         </motion.div>
 
-        {/* Decorative line */}
-        <motion.div
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.8, duration: 1, ease: "easeInOut" }}
-          className="mt-16 h-px bg-gradient-to-r from-transparent via-[var(--accent-primary)] to-transparent max-w-md mx-auto"
-        />
+        {/* Statement — massive, wrapping naturally */}
+        <h2 className="font-[family-name:var(--font-montserrat)] font-extrabold leading-[0.95] tracking-tight mb-16 md:mb-24"
+          style={{ fontSize: "clamp(2.5rem, 7vw, 6rem)" }}
+        >
+          {words.map((word, i) => (
+            <motion.span
+              key={i}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{
+                delay: i * 0.08,
+                duration: 0.6,
+                ease: [0.25, 0.1, 0.25, 1],
+              }}
+              className={`inline-block mr-[0.25em] ${
+                word.accent
+                  ? "bg-clip-text text-transparent"
+                  : "text-[var(--text-primary)]"
+              }`}
+              style={
+                word.accent
+                  ? { backgroundImage: "var(--accent-gradient)" }
+                  : undefined
+              }
+            >
+              {word.text}
+            </motion.span>
+          ))}
+        </h2>
+
+        {/* Two-column manifesto text */}
+        <div className="grid md:grid-cols-2 gap-8 md:gap-16 max-w-4xl">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.5, duration: 0.6 }}
+          >
+            <p className="text-[var(--text-secondary)] text-sm md:text-base leading-[1.8]">
+              デザインの世界に散らばる無数の点。
+              それぞれが独自の光を放つデザイナーたち。
+              その点と点が出会い、結びつくとき、
+              まだ誰も見たことのない星座が生まれる。
+            </p>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.65, duration: 0.6 }}
+          >
+            <p className="text-[var(--text-primary)] text-sm md:text-base leading-[1.8] font-medium">
+              Designship 2026 ——
+              あなたの点を、ここに。
+            </p>
+            <div className="mt-6 h-px bg-gradient-to-r from-[var(--accent-primary)] to-transparent w-24" />
+          </motion.div>
+        </div>
       </div>
     </section>
   );

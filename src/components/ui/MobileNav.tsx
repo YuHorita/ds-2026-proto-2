@@ -63,7 +63,7 @@ export default function MobileNav() {
       className="fixed bottom-4 left-4 right-4 z-40 lg:hidden"
       aria-label="Mobile navigation"
     >
-      <div className="flex items-center justify-between bg-[var(--midnight-surface)]/90 backdrop-blur-lg border border-[var(--line-subtle)] rounded-full px-2 py-2">
+      <div className="flex items-center justify-between bg-[var(--midnight-surface)]/90 backdrop-blur-xl border border-[var(--line-subtle)] rounded-full px-2 py-2">
         {navItems.map((item) => (
           <a
             key={item.id}
@@ -78,7 +78,6 @@ export default function MobileNav() {
           </a>
         ))}
 
-        {/* CTA button */}
         <a
           href="#tickets"
           className="cta-gradient px-5 py-2.5 rounded-full text-white text-xs font-[family-name:var(--font-montserrat)] font-bold tracking-wider min-w-[44px] min-h-[44px] flex items-center justify-center"

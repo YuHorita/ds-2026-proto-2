@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const sections = [
@@ -39,30 +38,30 @@ export default function DesktopNav() {
 
   return (
     <nav
-      className="fixed left-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col gap-3"
+      className="fixed left-6 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col gap-4"
       aria-label="Section navigation"
     >
       {sections.map(({ id, number }) => (
         <a
           key={id}
           href={`#${id}`}
-          className="group flex items-center gap-3"
+          className="group flex items-center gap-3 py-0.5"
           aria-label={`Go to section ${number}`}
           aria-current={active === id ? "true" : undefined}
         >
-          <motion.div
+          <div
             className={`
-              w-2 h-2 rounded-full transition-all duration-300
+              w-1.5 h-1.5 rounded-full transition-all duration-300
               ${
                 active === id
-                  ? "bg-[var(--accent-primary)] scale-125"
+                  ? "bg-[var(--accent-primary)] scale-150"
                   : "bg-[var(--midnight-elevated)] group-hover:bg-[var(--text-secondary)]"
               }
             `}
           />
           <span
             className={`
-              font-[family-name:var(--font-space-mono)] text-[10px] tracking-wider
+              font-[family-name:var(--font-space-mono)] text-[10px] tracking-[0.15em]
               transition-all duration-300
               ${
                 active === id

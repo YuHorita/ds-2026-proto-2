@@ -34,7 +34,11 @@
   --text-xl: 1.5rem;
   --text-2xl: 2rem;
   --text-3xl: 3rem;
-  --text-hero: clamp(3rem, 8vw, 7rem);
+  --text-hero: clamp(3.5rem, 10vw, 8rem);
+  --text-display: clamp(4rem, 12vw, 11rem);
+
+  /* === Spacing === */
+  --section-gap: clamp(6rem, 12vh, 12rem);
 }
 
 @theme inline {
@@ -64,6 +68,10 @@ html {
   html {
     scroll-behavior: auto;
   }
+  .motion-reduce-hidden {
+    animation: none;
+    transition: none;
+  }
 }
 
 body {
@@ -89,7 +97,7 @@ body {
   z-index: 1;
 }
 
-/* === Grain Texture (SVG filter approach) === */
+/* === Grain Texture === */
 .grain::after {
   content: '';
   position: fixed;
@@ -97,7 +105,7 @@ body {
   z-index: 9999;
   pointer-events: none;
   mix-blend-mode: overlay;
-  opacity: 0.035;
+  opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   background-size: 256px 256px;
@@ -117,7 +125,7 @@ body {
 
 /* === Scrollbar === */
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 3px;
 }
 
 ::-webkit-scrollbar-track {
@@ -142,17 +150,85 @@ body {
 
 /* === Section Spacing === */
 .section-padding {
-  padding: 6rem 1.5rem;
+  padding: var(--section-gap) 1.5rem;
 }
 
 @media (min-width: 768px) {
   .section-padding {
-    padding: 8rem 2rem;
+    padding: var(--section-gap) 3rem;
   }
 }
 
 @media (min-width: 1280px) {
   .section-padding {
-    padding: 10rem 4rem;
+    padding: var(--section-gap) 5rem;
   }
+}
+
+/* === Horizontal Rule - the "cut" === */
+.hr-accent {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--accent-primary) 20%, var(--accent-secondary) 80%, transparent 100%);
+  border: none;
+  opacity: 0.4;
+}
+
+/* === Accent border line — top or left === */
+.border-accent-top {
+  border-top: 1px solid var(--accent-primary);
+}
+
+.border-accent-left {
+  border-left: 1px solid var(--accent-primary);
+}
+
+/* === Card base style === */
+.card {
+  background: var(--midnight-surface);
+  border: 1px solid var(--line-subtle);
+  transition: background-color 0.2s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+  background: var(--midnight-elevated);
+  border-color: var(--line-active);
+}
+
+/* === Stagger animation for whileInView === */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === Mono label style === */
+.mono-label {
+  font-family: var(--font-space-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.2em;
+  color: var(--text-accent);
+  text-transform: uppercase;
+}
+
+/* === Large display text === */
+.text-display {
+  font-family: var(--font-montserrat);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  font-size: var(--text-display);
+}
+
+/* === Hide scrollbar for horizontal scroll === */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
