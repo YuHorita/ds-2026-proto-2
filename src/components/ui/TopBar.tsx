@@ -14,7 +14,7 @@ export default function TopBar() {
         href="#tickets"
         className="hidden md:inline-flex cta-gradient px-5 py-2 rounded-full text-white text-xs font-[family-name:var(--font-montserrat)] font-bold tracking-wider"
       >
-        Get Tickets
+        チケット
       </a>
     </motion.header>
   );

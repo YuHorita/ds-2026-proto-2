@@ -21,7 +21,7 @@ export default function SectionLabel({
         [{number}]
       </span>
       <div className="h-px w-8 bg-[var(--line-active)]" />
-      <span className="font-[family-name:var(--font-montserrat)] text-[var(--text-secondary)] text-xs tracking-[0.2em] uppercase">
+      <span className="text-[var(--text-secondary)] text-xs tracking-widest">
         {label}
       </span>
     </motion.div>

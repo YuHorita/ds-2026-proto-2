@@ -6,19 +6,22 @@ import SectionLabel from "../ui/SectionLabel";
 
 const testimonials = [
   {
-    quote: "デザインの可能性が広がった2日間でした",
-    name: "参加者 A",
-    role: "UX Designer",
+    quote:
+      "普段は画面の向こうにいる人たちと、同じ空間で同じ話題で盛り上がれる。この感覚は配信では得られないものでした。",
+    name: "UIデザイナー",
+    year: "2025年参加",
   },
   {
-    quote: "同じ志を持つ人たちとの出会いが最大の収穫",
-    name: "参加者 B",
-    role: "Product Designer",
+    quote:
+      "自分がなぜデザインを続けているのか、改めて考えるきっかけになりました。帰りの電車でスケッチブックを開いていた自分がいました。",
+    name: "プロダクトデザイナー",
+    year: "2025年参加",
   },
   {
-    quote: "インスピレーションの嵐。来年も絶対参加する",
-    name: "参加者 C",
-    role: "Art Director",
+    quote:
+      "隣の席の人と話したら同じ課題を抱えていて、今でも月一で情報交換しています。カンファレンスで得た最大の財産です。",
+    name: "アートディレクター",
+    year: "2024年参加",
   },
 ];
 
@@ -28,24 +31,24 @@ export default function Experience() {
   return (
     <section id="experience" className="relative z-10 section-padding">
       <div className="max-w-5xl mx-auto">
-        <SectionLabel number="06" label="Experience" />
+        <SectionLabel number="06" label="これまで" />
 
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="font-[family-name:var(--font-montserrat)] font-extrabold text-2xl md:text-4xl mb-2 tracking-tight"
+          className="font-bold text-2xl md:text-4xl mb-3 tracking-tight text-[var(--text-primary)]"
         >
-          Last Year&apos;s Universe
+          参加者の声
         </motion.h2>
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.2 }}
-          className="text-[var(--text-secondary)] mb-12"
+          className="text-[var(--text-secondary)] text-sm mb-12"
         >
-          昨年の宇宙を覗く
+          昨年のDesignshipを振り返る
         </motion.p>
 
         {/* Video Window */}
@@ -70,7 +73,6 @@ export default function Experience() {
               }
             `}
           >
-            {/* Placeholder for video */}
             <div
               className="w-full h-full flex flex-col items-center justify-center"
               style={{
@@ -78,7 +80,6 @@ export default function Experience() {
                   "linear-gradient(135deg, var(--midnight-surface) 0%, #1B1D2766 50%, var(--midnight-elevated) 100%)",
               }}
             >
-              {/* Play button */}
               <motion.div
                 whileHover={{ scale: 1.1 }}
                 className="w-16 h-16 md:w-20 md:h-20 rounded-full border-2 border-[var(--text-primary)] flex items-center justify-center mb-4 opacity-60 hover:opacity-100 transition-opacity"
@@ -92,11 +93,11 @@ export default function Experience() {
                   <path d="M8 5v14l11-7z" />
                 </svg>
               </motion.div>
-              <p className="text-[var(--text-secondary)] text-sm font-[family-name:var(--font-montserrat)]">
-                {isExpanded ? "Click to minimize" : "Click to expand"}
+              <p className="text-[var(--text-secondary)] text-sm">
+                {isExpanded ? "クリックで縮小" : "クリックで拡大"}
               </p>
               <p className="text-[var(--text-secondary)] text-xs mt-1 opacity-50">
-                Designship 2025 Digest
+                Designship 2025 ダイジェスト
               </p>
             </div>
           </motion.div>
@@ -116,18 +117,18 @@ export default function Experience() {
                 bg-[var(--midnight-surface)]
               "
             >
-              <p className="text-[var(--text-primary)] text-sm leading-relaxed mb-4">
-                &ldquo;{t.quote}&rdquo;
+              <p className="text-[var(--text-primary)] text-sm leading-[1.9] mb-4">
+                {t.quote}
               </p>
               <footer>
                 <p
                   className="text-sm font-medium"
-                  style={{ color: "var(--accent-secondary)" }}
+                  style={{ color: "var(--accent-warm)" }}
                 >
-                  {t.name}
+                  — {t.name}
                 </p>
                 <p className="text-[var(--text-secondary)] text-xs mt-0.5">
-                  {t.role}
+                  {t.year}
                 </p>
               </footer>
             </motion.blockquote>

@@ -27,15 +27,15 @@ function Countdown() {
   return (
     <div className="flex gap-6 font-[family-name:var(--font-space-mono)]">
       {[
-        { value: timeLeft.days, label: "DAYS" },
-        { value: timeLeft.hours, label: "HRS" },
-        { value: timeLeft.mins, label: "MIN" },
+        { value: timeLeft.days, label: "日" },
+        { value: timeLeft.hours, label: "時間" },
+        { value: timeLeft.mins, label: "分" },
       ].map(({ value, label }) => (
         <div key={label} className="text-center">
           <span className="text-3xl md:text-4xl font-bold text-[var(--text-primary)]">
             {String(value).padStart(2, "0")}
           </span>
-          <span className="block text-[10px] text-[var(--text-secondary)] tracking-[0.2em] mt-1">
+          <span className="block text-[11px] text-[var(--text-secondary)] tracking-wide mt-1">
             {label}
           </span>
         </div>
@@ -47,40 +47,41 @@ function Countdown() {
 const bentoCards = [
   {
     title: "2026.11.14–15",
-    sub: "Shibuya, Tokyo",
+    sub: "渋谷、東京",
     copy: null,
+    copySub: null,
     span: "col-span-2 row-span-2",
     accent: true,
   },
   {
     title: "1,500+",
-    sub: "Participants",
-    copy: "Dots connecting",
-    copySub: "集まる点、生まれる線",
+    sub: "参加者",
+    copy: "全国から集まるデザイナー",
+    copySub: null,
     span: "col-span-1 row-span-1",
     accent: false,
   },
   {
     title: "50+",
-    sub: "Sessions",
-    copy: "Constellations forming",
-    copySub: "星座が、描かれる",
+    sub: "セッション",
+    copy: "学び、語り、つながる場",
+    copySub: null,
     span: "col-span-1 row-span-1",
     accent: false,
   },
   {
     title: "30+",
-    sub: "Speakers",
-    copy: "Your north stars",
-    copySub: "あなたの道標",
+    sub: "登壇者",
+    copy: "第一線で活躍する実践者たち",
+    copySub: null,
     span: "col-span-1 row-span-1",
     accent: false,
   },
   {
     title: "2",
-    sub: "Days",
-    copy: "Of inspiration",
-    copySub: "インスピレーションの日々",
+    sub: "日間",
+    copy: "年に一度の祭典",
+    copySub: null,
     span: "col-span-1 row-span-1",
     accent: false,
   },
@@ -90,7 +91,7 @@ export default function Numbers() {
   return (
     <section id="numbers" className="relative z-10 section-padding">
       <div className="max-w-6xl mx-auto">
-        <SectionLabel number="03" label="Numbers" />
+        <SectionLabel number="03" label="概要" />
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-12">
           {bentoCards.map((card, i) => (
@@ -123,21 +124,19 @@ export default function Numbers() {
               </span>
               <span
                 className={`
-                  font-[family-name:var(--font-montserrat)] text-[var(--text-secondary)]
+                  text-[var(--text-secondary)]
                   ${card.accent ? "text-base md:text-lg" : "text-xs md:text-sm"}
-                  tracking-wider uppercase
+                  tracking-wider
                 `}
               >
                 {card.sub}
               </span>
               {card.copy && (
-                <span className="block mt-3 text-[var(--text-accent)] text-xs font-[family-name:var(--font-montserrat)] italic tracking-wide">
+                <span
+                  className="block mt-3 text-xs tracking-wide"
+                  style={{ color: "var(--accent-warm-light)" }}
+                >
                   {card.copy}
-                </span>
-              )}
-              {card.copySub && (
-                <span className="block mt-1 text-[var(--text-secondary)] text-xs">
-                  {card.copySub}
                 </span>
               )}
               {card.accent && (
@@ -149,17 +148,13 @@ export default function Numbers() {
           ))}
         </div>
 
-        {/* CTA */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           className="text-center"
         >
-          <CTAButton>Claim Your Dot</CTAButton>
-          <p className="mt-3 text-[var(--text-secondary)] text-xs">
-            あなたの点を、ここに
-          </p>
+          <CTAButton>チケットを見る</CTAButton>
         </motion.div>
       </div>
     </section>

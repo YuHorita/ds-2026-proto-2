@@ -25,24 +25,24 @@ export default function Sponsors() {
   return (
     <section id="sponsors" className="relative z-10 section-padding">
       <div className="max-w-5xl mx-auto">
-        <SectionLabel number="07" label="Sponsors" />
+        <SectionLabel number="07" label="スポンサー" />
 
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="font-[family-name:var(--font-montserrat)] font-extrabold text-2xl md:text-4xl mb-2 tracking-tight"
+          className="font-bold text-2xl md:text-4xl mb-3 tracking-tight text-[var(--text-primary)]"
         >
-          Supported By
+          ともにつくる企業の皆さま
         </motion.h2>
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.2 }}
-          className="text-[var(--text-secondary)] mb-12"
+          className="text-[var(--text-secondary)] text-sm mb-12"
         >
-          この星座を支える企業
+          Designshipを支えてくださるパートナー
         </motion.p>
 
         <div className="space-y-12">
@@ -101,9 +101,10 @@ export default function Sponsors() {
         >
           <a
             href="#"
-            className="font-[family-name:var(--font-montserrat)] text-[var(--text-accent)] text-sm tracking-wider hover:text-[var(--accent-primary)] transition-colors"
+            className="text-sm tracking-wider hover:opacity-80 transition-opacity"
+            style={{ color: "var(--accent-warm-light)" }}
           >
-            Become a Sponsor →
+            スポンサー募集について →
           </a>
         </motion.div>
       </div>

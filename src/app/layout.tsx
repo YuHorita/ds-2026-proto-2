@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Designship 2026 — Connect the Dots, Create the Constellation",
+  title: "Designship 2026 — なぜあなたは、デザインをするのですか？",
   description:
-    "日本最大級のデザインカンファレンス Designship 2026。2026.11.14-15 Shibuya, Tokyo。個々の点が結びつき、まだ誰も見たことのない星座を描き出す。",
+    "日本最大級のデザインカンファレンス Designship 2026。2026.11.14-15 渋谷、東京。デザイナーひとりひとりの物語に沿って、デザイン同士を接続する。",
   openGraph: {
     title: "Designship 2026",
-    description: "Connect the Dots, Create the Constellation",
+    description: "なぜあなたは、デザインをするのですか？ — 日本最大級のデザインカンファレンス",
     type: "website",
   },
   twitter: {

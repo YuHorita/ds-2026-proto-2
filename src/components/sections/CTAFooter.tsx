@@ -5,36 +5,39 @@ import CTAButton from "../ui/CTAButton";
 
 const ticketTiers = [
   {
-    name: "Early Bird",
-    price: "Coming Soon",
-    desc: "早割チケット",
+    name: "早割チケット",
+    nameEn: "Early Bird",
+    price: "近日公開",
+    desc: "お得な早期購入チケット",
     highlight: true,
   },
   {
-    name: "Regular",
-    price: "Coming Soon",
-    desc: "一般チケット",
+    name: "一般チケット",
+    nameEn: "Regular",
+    price: "近日公開",
+    desc: "通常チケット",
     highlight: false,
   },
   {
-    name: "Student",
-    price: "Coming Soon",
-    desc: "学生チケット",
+    name: "学生チケット",
+    nameEn: "Student",
+    price: "近日公開",
+    desc: "学生の方向けチケット",
     highlight: false,
   },
 ];
 
 const footerLinks = [
-  { label: "About Designship", href: "#manifesto" },
-  { label: "Speakers", href: "#speakers" },
-  { label: "Program", href: "#program" },
-  { label: "Sponsors", href: "#sponsors" },
+  { label: "コンセプト", href: "#manifesto" },
+  { label: "登壇者", href: "#speakers" },
+  { label: "プログラム", href: "#program" },
+  { label: "スポンサー", href: "#sponsors" },
 ];
 
 const socialLinks = [
   { label: "Twitter / X", href: "#" },
   { label: "Instagram", href: "#" },
-  { label: "Note", href: "#" },
+  { label: "note", href: "#" },
 ];
 
 export default function CTAFooter() {
@@ -50,20 +53,16 @@ export default function CTAFooter() {
             transition={{ duration: 0.6 }}
           >
             <p className="font-[family-name:var(--font-space-mono)] text-[var(--text-accent)] text-sm tracking-[0.2em] mb-4">
-              [08] TICKETS
+              [08]
             </p>
 
-            <h2 className="font-[family-name:var(--font-montserrat)] font-extrabold text-3xl md:text-5xl lg:text-6xl mb-4 tracking-tight">
-              <span className="text-[var(--text-primary)]">Claim </span>
-              <span
-                className="bg-clip-text text-transparent"
-                style={{ backgroundImage: "var(--accent-gradient)" }}
-              >
-                Your Dot
-              </span>
+            <h2 className="font-bold text-3xl md:text-5xl mb-4 tracking-tight text-[var(--text-primary)]">
+              あなたの
+              <span style={{ color: "var(--accent-warm)" }}>席</span>
+              を、確保する
             </h2>
-            <p className="text-[var(--text-secondary)] text-lg mb-12">
-              あなたの点を、ここに
+            <p className="text-[var(--text-secondary)] text-base md:text-lg mb-12">
+              年に一度のデザインの祭典で、会いましょう
             </p>
           </motion.div>
 
@@ -80,20 +79,26 @@ export default function CTAFooter() {
                   rounded-lg border p-6
                   ${
                     tier.highlight
-                      ? "border-[var(--accent-primary)] bg-[var(--midnight-surface)]"
+                      ? "border-[var(--accent-warm)] bg-[var(--midnight-surface)]"
                       : "border-[var(--line-subtle)] bg-[var(--midnight-surface)]"
                   }
                 `}
               >
                 {tier.highlight && (
-                  <span className="inline-block text-[10px] font-[family-name:var(--font-montserrat)] tracking-[0.2em] uppercase text-[var(--brand-yellow)] mb-2">
-                    Recommended
+                  <span
+                    className="inline-block text-[10px] tracking-[0.15em] mb-2"
+                    style={{ color: "var(--accent-warm)" }}
+                  >
+                    おすすめ
                   </span>
                 )}
-                <h3 className="font-[family-name:var(--font-montserrat)] font-bold text-lg text-[var(--text-primary)]">
+                <h3 className="font-bold text-lg text-[var(--text-primary)]">
                   {tier.name}
                 </h3>
-                <p className="font-[family-name:var(--font-space-mono)] text-2xl text-[var(--text-primary)] mt-2">
+                <p className="font-[family-name:var(--font-space-mono)] text-xs text-[var(--text-secondary)] mt-0.5">
+                  {tier.nameEn}
+                </p>
+                <p className="font-[family-name:var(--font-space-mono)] text-2xl text-[var(--text-primary)] mt-3">
                   {tier.price}
                 </p>
                 <p className="text-[var(--text-secondary)] text-sm mt-2">
@@ -103,7 +108,7 @@ export default function CTAFooter() {
             ))}
           </div>
 
-          <CTAButton size="large">Get Tickets</CTAButton>
+          <CTAButton size="large">チケットを手に入れる</CTAButton>
         </div>
       </div>
 
@@ -120,14 +125,17 @@ export default function CTAFooter() {
                 2026.11.14–15
               </p>
               <p className="text-[var(--text-secondary)] text-xs mt-1">
-                Shibuya, Tokyo
+                渋谷、東京
               </p>
             </div>
 
             {/* Links */}
             <div>
-              <p className="font-[family-name:var(--font-montserrat)] text-[var(--text-accent)] text-xs tracking-[0.15em] uppercase mb-4">
-                Navigate
+              <p
+                className="text-xs tracking-wide mb-4"
+                style={{ color: "var(--accent-warm-light)" }}
+              >
+                ナビゲーション
               </p>
               <ul className="space-y-2">
                 {footerLinks.map((link) => (
@@ -145,8 +153,11 @@ export default function CTAFooter() {
 
             {/* Social */}
             <div>
-              <p className="font-[family-name:var(--font-montserrat)] text-[var(--text-accent)] text-xs tracking-[0.15em] uppercase mb-4">
-                Connect
+              <p
+                className="text-xs tracking-wide mb-4"
+                style={{ color: "var(--accent-warm-light)" }}
+              >
+                SNS
               </p>
               <ul className="space-y-2">
                 {socialLinks.map((link) => (
@@ -164,27 +175,28 @@ export default function CTAFooter() {
 
             {/* Newsletter */}
             <div>
-              <p className="font-[family-name:var(--font-montserrat)] text-[var(--text-accent)] text-xs tracking-[0.15em] uppercase mb-4">
-                Newsletter
+              <p
+                className="text-xs tracking-wide mb-4"
+                style={{ color: "var(--accent-warm-light)" }}
+              >
+                ニュースレター
               </p>
               <p className="text-[var(--text-secondary)] text-sm mb-3">
-                最新情報をお届け
+                最新情報をお届けします
               </p>
               <div className="flex">
                 <input
                   type="email"
-                  placeholder="email@example.com"
+                  placeholder="メールアドレス"
                   className="
                     flex-1 bg-[var(--midnight-surface)] border border-[var(--line-subtle)]
                     rounded-l-md px-3 py-2 text-sm text-[var(--text-primary)]
                     placeholder:text-[var(--text-secondary)]
-                    focus:outline-none focus:border-[var(--accent-primary)]
+                    focus:outline-none focus:border-[var(--accent-warm)]
                   "
-                  aria-label="Email address for newsletter"
+                  aria-label="ニュースレター登録用メールアドレス"
                 />
-                <button
-                  className="cta-gradient px-4 py-2 rounded-r-md text-sm font-[family-name:var(--font-montserrat)] font-bold text-white"
-                >
+                <button className="cta-gradient px-4 py-2 rounded-r-md text-sm font-bold text-white">
                   →
                 </button>
               </div>
@@ -196,8 +208,8 @@ export default function CTAFooter() {
             <p className="text-[var(--text-secondary)] text-xs">
               &copy; 2026 Designship. All rights reserved.
             </p>
-            <p className="text-[var(--text-secondary)] text-xs font-[family-name:var(--font-montserrat)] tracking-wider">
-              Connect the Dots, Create the Constellation
+            <p className="text-[var(--text-secondary)] text-xs tracking-wider">
+              なぜあなたは、デザインをするのですか？
             </p>
           </div>
         </div>

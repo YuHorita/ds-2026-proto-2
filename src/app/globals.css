@@ -21,6 +21,11 @@
   --line-subtle: #2A2C3A;
   --line-active: rgba(135, 61, 147, 0.5);
 
+  /* === Warm Accent === */
+  --accent-warm: #C4825A;
+  --accent-warm-light: #D4A07A;
+  --accent-warm-glow: rgba(196, 130, 90, 0.15);
+
   /* === Text === */
   --text-primary: #F0F0F5;
   --text-secondary: #8888A0;
@@ -47,6 +52,8 @@
   --color-brand-cyan: var(--brand-cyan);
   --color-brand-red: var(--brand-red);
   --color-brand-yellow: var(--brand-yellow);
+  --color-accent-warm: var(--accent-warm);
+  --color-accent-warm-light: var(--accent-warm-light);
   --color-line-subtle: var(--line-subtle);
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
@@ -138,6 +145,17 @@ body {
 .cta-gradient:hover {
   opacity: 0.9;
   transform: translateY(-1px);
+}
+
+/* === Warm Accent Line === */
+.warm-line {
+  background: linear-gradient(90deg, transparent 0%, var(--accent-warm) 30%, var(--accent-warm-light) 70%, transparent 100%);
+  opacity: 0.4;
+}
+
+/* === Handwritten Feel — subtle rotate for human touch === */
+.human-touch {
+  transform: rotate(-0.5deg);
 }
 
 /* === Section Spacing === */

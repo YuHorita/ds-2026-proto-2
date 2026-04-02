@@ -6,39 +6,33 @@ import SectionLabel from "../ui/SectionLabel";
 
 const speakers = [
   {
-    name: "Coming Soon",
-    nameJa: "近日発表",
-    title: "Keynote Speaker",
-    color: "var(--accent-secondary)",
+    name: "近日発表",
+    title: "基調講演",
+    color: "var(--accent-warm)",
   },
   {
-    name: "Coming Soon",
-    nameJa: "近日発表",
-    title: "Design Systems",
+    name: "近日発表",
+    title: "デザインシステム",
     color: "var(--accent-primary)",
   },
   {
-    name: "Coming Soon",
-    nameJa: "近日発表",
-    title: "UX Research",
+    name: "近日発表",
+    title: "UXリサーチ",
     color: "var(--brand-cyan)",
   },
   {
-    name: "Coming Soon",
-    nameJa: "近日発表",
-    title: "Product Design",
+    name: "近日発表",
+    title: "プロダクトデザイン",
     color: "var(--brand-neonblue)",
   },
   {
-    name: "Coming Soon",
-    nameJa: "近日発表",
-    title: "Creative Direction",
+    name: "近日発表",
+    title: "クリエイティブディレクション",
     color: "var(--accent-secondary)",
   },
   {
-    name: "Coming Soon",
-    nameJa: "近日発表",
-    title: "AI & Design",
+    name: "近日発表",
+    title: "AI × デザイン",
     color: "var(--accent-primary)",
   },
 ];
@@ -49,27 +43,26 @@ export default function Speakers() {
   return (
     <section id="speakers" className="relative z-10 section-padding">
       <div className="max-w-7xl mx-auto">
-        <SectionLabel number="04" label="Speakers" />
+        <SectionLabel number="04" label="登壇者" />
 
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="font-[family-name:var(--font-montserrat)] font-extrabold text-2xl md:text-4xl mb-2 tracking-tight"
+          className="font-bold text-2xl md:text-4xl mb-3 tracking-tight text-[var(--text-primary)]"
         >
-          Your North Stars
+          あなたの道標になる人たち
         </motion.h2>
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.2 }}
-          className="text-[var(--text-secondary)] mb-10"
+          className="text-[var(--text-secondary)] text-sm mb-10"
         >
-          あなたの道標
+          各分野の第一線で活躍するデザイナーが集結します
         </motion.p>
 
-        {/* Desktop: horizontal scroll / Mobile: vertical stack */}
         <div
           ref={scrollRef}
           className="flex flex-col md:flex-row gap-4 md:gap-6 md:overflow-x-auto md:pb-4 md:-mx-4 md:px-4 scrollbar-hide"
@@ -116,15 +109,15 @@ export default function Speakers() {
               </div>
 
               <p
-                className="font-[family-name:var(--font-montserrat)] font-bold text-lg"
+                className="font-bold text-lg"
                 style={{ color: speaker.color }}
               >
                 {speaker.name}
               </p>
-              <p className="text-[var(--text-secondary)] text-sm mt-0.5">
-                {speaker.nameJa}
-              </p>
-              <p className="text-[var(--text-accent)] text-xs mt-2 font-[family-name:var(--font-montserrat)] tracking-wider uppercase">
+              <p
+                className="text-xs mt-2 tracking-wider"
+                style={{ color: "var(--text-accent)" }}
+              >
                 {speaker.title}
               </p>
             </motion.div>

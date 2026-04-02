@@ -55,32 +55,25 @@ export default function Portal() {
         {showIntro && !isReturning && (
           <motion.div
             key="intro"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--midnight-void)]"
+            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[var(--midnight-void)]"
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5 }}
           >
-            {/* Logo animation */}
             <motion.div
-              initial={{ scale: 1.2, opacity: 0 }}
+              initial={{ scale: 1.1, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
             >
-              <motion.div
-                animate={{ scale: 0.6, y: -100 }}
-                transition={{ delay: 0.8, duration: 0.7, ease: "easeInOut" }}
-              >
-                <DesignshipLogo className="w-[300px] md:w-[400px]" />
-              </motion.div>
+              <DesignshipLogo className="w-[260px] md:w-[360px]" />
             </motion.div>
 
-            {/* Tagline */}
             <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 2.0, duration: 0.8 }}
-              className="absolute bottom-[35%] font-[family-name:var(--font-montserrat)] text-lg md:text-xl text-[var(--text-secondary)] tracking-[0.15em]"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.4, duration: 0.8 }}
+              className="mt-8 text-[var(--text-secondary)] text-base md:text-lg tracking-wide"
             >
-              Connect the Dots, Create the Constellation
+              なぜあなたは、デザインをするのですか？
             </motion.p>
           </motion.div>
         )}
@@ -94,40 +87,39 @@ export default function Portal() {
           delay: isReturning ? 0 : 3.0,
           duration: isReturning ? 0.3 : 0.8,
         }}
-        className="flex flex-col items-center text-center max-w-5xl"
+        className="flex flex-col items-center text-center max-w-4xl"
       >
-        <DesignshipLogo className="w-[200px] md:w-[300px] mb-4" />
+        <DesignshipLogo className="w-[180px] md:w-[280px] mb-3" />
 
-        <p className="font-[family-name:var(--font-space-mono)] text-[var(--text-accent)] text-sm md:text-base tracking-[0.2em] mb-6">
-          2026
+        <p className="font-[family-name:var(--font-space-mono)] text-[var(--text-secondary)] text-xs md:text-sm tracking-[0.25em] mb-10">
+          2026.11.14–15 — Shibuya, Tokyo
         </p>
 
         <h1
-          className="font-[family-name:var(--font-montserrat)] font-extrabold tracking-tight leading-none mb-6"
-          style={{ fontSize: "var(--text-hero)" }}
+          className="leading-[1.3] md:leading-[1.2] mb-8"
+          style={{ fontSize: "clamp(1.8rem, 5vw, 3.5rem)" }}
         >
-          <span className="block text-[var(--text-primary)]">
-            The Genesis of
+          <span className="block text-[var(--text-primary)] font-bold">
+            なぜあなたは、
           </span>
           <span
-            className="block bg-clip-text text-transparent"
-            style={{ backgroundImage: "var(--accent-gradient)" }}
+            className="block font-bold mt-1"
+            style={{ color: "var(--accent-warm)" }}
           >
-            New Design
+            デザインをするのですか？
           </span>
         </h1>
 
-        <p className="font-[family-name:var(--font-montserrat)] text-[var(--text-secondary)] text-base md:text-lg tracking-[0.1em] mb-4">
-          Connect the Dots, Create the Constellation
-        </p>
-        <p className="text-[var(--text-secondary)] text-sm md:text-base mb-10">
-          個々の点が結びつき、まだ誰も見たことのない星座を描き出す
+        <p className="text-[var(--text-secondary)] text-sm md:text-base leading-relaxed max-w-lg mb-12">
+          デザインが広がりすぎた時代の中で、
+          <br className="hidden md:inline" />
+          もう一度、あなた自身の物語から始めよう。
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 items-center">
-          <CTAButton size="large">Claim Your Dot</CTAButton>
-          <p className="font-[family-name:var(--font-space-mono)] text-[var(--text-secondary)] text-xs tracking-wider">
-            2026.11.14–15 / Shibuya, Tokyo
+        <div className="flex flex-col items-center gap-6">
+          <CTAButton size="large">チケットを手に入れる</CTAButton>
+          <p className="text-[var(--text-secondary)] text-xs tracking-wide">
+            日本最大級のデザインカンファレンス
           </p>
         </div>
       </motion.div>
@@ -139,13 +131,10 @@ export default function Portal() {
         transition={{ delay: isReturning ? 1 : 4, duration: 1 }}
         className="absolute bottom-8 flex flex-col items-center gap-2"
       >
-        <span className="text-[var(--text-secondary)] text-xs tracking-widest font-[family-name:var(--font-montserrat)] uppercase">
-          Scroll
-        </span>
         <motion.div
           animate={{ y: [0, 6, 0] }}
-          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-          className="w-px h-8 bg-gradient-to-b from-[var(--text-secondary)] to-transparent"
+          transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
+          className="w-px h-10 bg-gradient-to-b from-[var(--accent-warm-light)] to-transparent opacity-40"
         />
       </motion.div>
     </section>
