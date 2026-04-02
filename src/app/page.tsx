@@ -18,6 +18,14 @@ const StarfieldWrapper = dynamic(
   { ssr: false }
 );
 
+function SectionDivider() {
+  return (
+    <div className="relative z-10 max-w-6xl mx-auto px-6 md:px-8">
+      <div className="hr-line" />
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -28,12 +36,19 @@ export default function Home() {
 
       <main>
         <Portal />
+        <SectionDivider />
         <Manifesto />
+        <SectionDivider />
         <Numbers />
+        <SectionDivider />
         <Speakers />
+        <SectionDivider />
         <Program />
+        <SectionDivider />
         <Experience />
+        <SectionDivider />
         <Sponsors />
+        <SectionDivider />
         <CTAFooter />
       </main>
     </>

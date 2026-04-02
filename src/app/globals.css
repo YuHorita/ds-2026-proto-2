@@ -34,7 +34,8 @@
   --text-xl: 1.5rem;
   --text-2xl: 2rem;
   --text-3xl: 3rem;
-  --text-hero: clamp(3rem, 8vw, 7rem);
+  --text-hero: clamp(3.5rem, 10vw, 9rem);
+  --text-display: clamp(4rem, 14vw, 13rem);
 }
 
 @theme inline {
@@ -89,7 +90,7 @@ body {
   z-index: 1;
 }
 
-/* === Grain Texture (SVG filter approach) === */
+/* === Grain Texture === */
 .grain::after {
   content: '';
   position: fixed;
@@ -147,12 +148,42 @@ body {
 
 @media (min-width: 768px) {
   .section-padding {
-    padding: 8rem 2rem;
+    padding: 10rem 3rem;
   }
 }
 
 @media (min-width: 1280px) {
   .section-padding {
-    padding: 10rem 4rem;
+    padding: 12rem 4rem;
   }
+}
+
+/* === Horizontal Rule — 1px protocol line === */
+.hr-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--line-subtle) 15%, var(--line-subtle) 85%, transparent 100%);
+}
+
+.hr-accent {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--accent-primary) 15%, var(--accent-secondary) 85%, transparent 100%);
+  opacity: 0.4;
+}
+
+/* === Mono label style === */
+.mono-label {
+  font-family: var(--font-space-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* === Hide scrollbar for horizontal scroll === */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }

@@ -33,91 +33,105 @@ const schedule = [
   },
 ];
 
-const typeColors: Record<string, string> = {
-  keynote: "var(--accent-secondary)",
-  talk: "var(--accent-primary)",
-  workshop: "var(--brand-cyan)",
-  panel: "var(--text-accent)",
-  lightning: "var(--brand-yellow)",
-  ceremony: "var(--text-primary)",
-  break: "var(--text-secondary)",
-  party: "var(--accent-secondary)",
+const typeStyles: Record<string, { color: string; bg: string }> = {
+  keynote: { color: "var(--accent-secondary)", bg: "rgba(210,35,134,0.08)" },
+  talk: { color: "var(--accent-primary)", bg: "rgba(135,61,147,0.08)" },
+  workshop: { color: "var(--brand-cyan)", bg: "rgba(95,128,192,0.08)" },
+  panel: { color: "var(--text-accent)", bg: "rgba(196,160,212,0.08)" },
+  lightning: { color: "var(--brand-yellow)", bg: "rgba(243,210,53,0.08)" },
+  ceremony: { color: "var(--text-primary)", bg: "rgba(240,240,245,0.05)" },
+  break: { color: "var(--text-secondary)", bg: "transparent" },
+  party: { color: "var(--accent-secondary)", bg: "rgba(210,35,134,0.08)" },
 };
 
 export default function Program() {
   return (
     <section id="program" className="relative z-10 section-padding">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <SectionLabel number="05" label="Program" />
 
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="font-[family-name:var(--font-montserrat)] font-extrabold text-2xl md:text-4xl mb-2 tracking-tight"
+          className="font-[family-name:var(--font-montserrat)] font-extrabold text-3xl md:text-5xl mb-2 tracking-tight"
         >
-          Constellations Forming
+          Constellations
+          <br />
+          <span className="bg-clip-text text-transparent" style={{ backgroundImage: "var(--accent-gradient)" }}>
+            Forming
+          </span>
         </motion.h2>
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="text-[var(--text-secondary)] mb-12"
+          transition={{ delay: 0.15 }}
+          className="text-[var(--text-secondary)] text-sm mb-14 md:mb-20"
         >
           星座が、描かれる
         </motion.p>
 
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12">
+        <div className="grid md:grid-cols-2 gap-10 md:gap-16">
           {schedule.map((day, di) => (
             <motion.div
               key={di}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: di * 0.2, duration: 0.5 }}
+              transition={{ delay: di * 0.15, duration: 0.6 }}
             >
-              <div className="mb-6">
-                <h3 className="font-[family-name:var(--font-montserrat)] font-bold text-xl text-[var(--text-primary)]">
+              {/* Day header */}
+              <div className="flex items-baseline gap-4 mb-6">
+                <h3 className="font-[family-name:var(--font-montserrat)] font-extrabold text-xl text-[var(--text-primary)]">
                   {day.day}
                 </h3>
-                <p className="font-[family-name:var(--font-space-mono)] text-sm text-[var(--text-secondary)] tracking-wider">
+                <span className="font-[family-name:var(--font-space-mono)] text-[11px] text-[var(--text-secondary)] tracking-[0.15em]">
                   {day.date}
-                </p>
+                </span>
               </div>
 
-              <div className="space-y-0 border-l border-[var(--line-subtle)]">
-                {day.sessions.map((session, si) => (
-                  <motion.div
-                    key={si}
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: si * 0.05, duration: 0.3 }}
-                    className="flex items-start gap-4 pl-6 py-3 relative group hover:bg-[var(--midnight-surface)] transition-colors rounded-r-md"
-                  >
-                    {/* Timeline dot */}
-                    <div
-                      className="absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full border border-[var(--line-subtle)] bg-[var(--midnight-void)] group-hover:border-[var(--accent-primary)] transition-colors"
-                    />
+              <div className="hr-line mb-6" />
 
-                    <span className="font-[family-name:var(--font-space-mono)] text-xs text-[var(--text-secondary)] w-12 flex-shrink-0 pt-0.5">
-                      {session.time}
-                    </span>
+              {/* Sessions */}
+              <div className="space-y-1">
+                {day.sessions.map((session, si) => {
+                  const style = typeStyles[session.type];
+                  return (
+                    <motion.div
+                      key={si}
+                      initial={{ opacity: 0, x: -10 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.05 * si, duration: 0.3 }}
+                      className="flex items-center gap-4 py-3 px-4 -mx-4 rounded-md hover:bg-[var(--midnight-surface)] transition-colors group"
+                    >
+                      <span className="font-[family-name:var(--font-space-mono)] text-[11px] text-[var(--text-secondary)] w-10 flex-shrink-0 tabular-nums">
+                        {session.time}
+                      </span>
 
-                    <div className="flex-1">
-                      <p className="text-[var(--text-primary)] text-sm font-medium">
+                      {/* Dot */}
+                      <div
+                        className="w-1.5 h-1.5 rounded-full flex-shrink-0 opacity-50 group-hover:opacity-100 transition-opacity"
+                        style={{ background: style.color }}
+                      />
+
+                      <p className="text-[var(--text-primary)] text-sm flex-1">
                         {session.title}
                       </p>
+
                       <span
-                        className="inline-block text-[10px] tracking-[0.15em] uppercase mt-1 font-[family-name:var(--font-montserrat)]"
-                        style={{ color: typeColors[session.type] }}
+                        className="text-[9px] tracking-[0.15em] uppercase font-[family-name:var(--font-montserrat)] px-2 py-0.5 rounded-sm flex-shrink-0 hidden sm:block"
+                        style={{
+                          color: style.color,
+                          background: style.bg,
+                        }}
                       >
                         {session.type}
                       </span>
-                    </div>
-                  </motion.div>
-                ))}
+                    </motion.div>
+                  );
+                })}
               </div>
             </motion.div>
           ))}
