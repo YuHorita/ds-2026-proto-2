@@ -45,7 +45,7 @@ export default function CTAFooter() {
     <section id="tickets" className="relative z-10">
       {/* CTA Section */}
       <div className="section-padding">
-        <div className="max-w-5xl mx-auto text-center">
+        <div className="max-w-5xl mx-auto text-center section-backdrop">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}

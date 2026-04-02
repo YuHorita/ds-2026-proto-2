@@ -87,7 +87,7 @@ export default function Portal() {
           delay: isReturning ? 0 : 3.0,
           duration: isReturning ? 0.3 : 0.8,
         }}
-        className="flex flex-col items-center text-center max-w-4xl"
+        className="flex flex-col items-center text-center max-w-4xl section-backdrop"
       >
         <DesignshipLogo className="w-[180px] md:w-[280px] mb-3" />
 

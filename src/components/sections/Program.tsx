@@ -47,7 +47,7 @@ const typeLabels: Record<string, { label: string; color: string }> = {
 export default function Program() {
   return (
     <section id="program" className="relative z-10 section-padding">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-5xl mx-auto section-backdrop">
         <SectionLabel number="05" label="プログラム" />
 
         <motion.h2

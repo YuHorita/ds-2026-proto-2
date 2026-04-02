@@ -24,6 +24,7 @@ export default function RootLayout({
     <html lang="ja" className="antialiased">
       <body className="min-h-screen grain">
         <div className="grid-lines" aria-hidden="true" />
+        <div className="starfield-overlay" aria-hidden="true" />
         {children}
       </body>
     </html>

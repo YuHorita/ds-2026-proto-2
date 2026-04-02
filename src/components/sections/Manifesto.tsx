@@ -9,7 +9,7 @@ export default function Manifesto() {
       id="manifesto"
       className="relative z-10 section-padding flex items-center justify-center min-h-[70vh]"
     >
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-3xl mx-auto section-backdrop">
         <SectionLabel number="02" label="コンセプト" />
 
         <motion.div
